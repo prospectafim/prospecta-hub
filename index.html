@@ -479,6 +479,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <div class="deriv-row"><div><div class="deriv-name">USD/BRL Long</div><div class="deriv-meta">Entrada 26/10/2026 @ 5,4100 · hedge pós-eleição Lula</div></div><div class="deriv-right"><span class="pill pill-green">Comprado</span><div class="deriv-notional">20,0%</div></div></div>
           <div class="deriv-row"><div><div class="deriv-name">5s10s IRS Steepener</div><div class="deriv-meta">Entrada 16/09/2026 · Rec 5Y USD 9,5M @ 4,79% / Pag 10Y USD 5M @ 4,94% · spread 15→35bps</div></div><div class="deriv-right"><span class="pill pill-green">Steepener</span><div class="deriv-notional">12,6%</div></div></div>
           <div class="deriv-row"><div><div class="deriv-name">IBOVL210/220 Bull Spread</div><div class="deriv-meta">Entrada 02/10/2026 · C 2000 IBOVL210 @ 3830 / V 2000 IBOVL220 @ 1735 · venc. dez/26</div></div><div class="deriv-right"><span class="pill pill-green">Spread de Compra</span><div class="deriv-notional">0,36%</div></div></div>
+          <div class="deriv-row"><div><div class="deriv-name">Long SONIA 3M U27 (SO3U27)</div><div class="deriv-meta">Entrada 10/11/2026 · Buy 30 contratos @ 95,190 (4,81%) · £30M nocional · target 4,60% (−21bps) · stop 5,00% (+19bps)</div></div><div class="deriv-right"><span class="pill pill-green">Comprado</span><div class="deriv-notional">+0,97% / −0,98%</div></div></div>
 
         </div>
       </div>
@@ -564,6 +565,13 @@ document.addEventListener('DOMContentLoaded',function(){
               <td style="font-family:var(--serif);font-weight:700">0,36% prêmio</td>
               <td>02/10/2026 · venc. dez/26</td>
               <td style="color:var(--g400)">C 2000 IBOVL210 @ 3830 / V 2000 IBOVL220 @ 1735 · custo liq R$41.900 · max gain R$158.100 (1,35% PL) · BE IBOV 212.095 · risco eleitoral</td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--serif);font-weight:700">Long SONIA 3M U27 (SO3U27)</td>
+              <td><span class="pill pill-green">Comprado</span></td>
+              <td style="font-family:var(--serif);font-weight:700">+0,97% / −0,98%</td>
+              <td>10/11/2026 · 9 meses</td>
+              <td style="color:var(--g400)">Buy 30 contratos @ 95,190 (4,81%) · £30M nocional · £750/bp · target 4,60% (−21bps, +£15.750) · stop 5,00% (+19bps, −£14.250) · ICE Futures Europe</td>
             </tr>
 
 
@@ -1551,11 +1559,12 @@ const DERIV_TESE = {
   "MXN/CAD":             {long:true,  descr:"Comprado — espera peso mexicano forte"},
   "USD/BRL Long":        {long:true,  descr:"Comprado — hedge eleitoral pós-vitória Lula (ampliado 8%→20% em 26/out)"},
   "5s10s IRS Steepener": {long:true,  descr:"Steepener — spread 10Y-5Y abre de 15bps para 35bps"},
+  "Long SONIA 3M U27 (SO3U27)": {long:true, descr:"Comprado — BoE corta juros; SONIA 3M set/27 cai de 4,81% para 4,60% (−21bps)"},
 };
 
-const MONTHLY_FUND = [1.8064,0.6426,0.6439,1.4234,2.7103,1.7005,1.5053,1.1805,3.7552,0.5630,-4.1489,1.8595,-0.6702];
-const MONTHLY_CDI  = [1.14,1.10,1.28,1.16,1.22,1.28,1.05,1.22,1.16,1.00,1.21,1.09,1.07];
-const MONTHLY_LABELS = ["mai/25","jun/25","jul/25","ago/25","set/25","out/25","nov/25","dez/25","jan/26","fev/26","mar/26","abr/26","mai/26"];
+const MONTHLY_FUND = [0.3000,0.9290,0.2036,0.6091,0.2982,0.3548,0.2020,-0.0300,0.1946,-0.1925,-0.2042,-0.2518,0.3657,0.6670,11.0624,-1.0939,1.8407,-0.8181,-1.5500,0.2144];
+const MONTHLY_CDI  = [1.14,1.14,1.10,1.28,1.16,1.22,1.28,1.05,1.22,1.16,1.00,1.21,1.09,1.07,1.05,1.05,1.03,1.02,1.07,0.35];
+const MONTHLY_LABELS = ["abr/25","mai/25","jun/25","jul/25","ago/25","set/25","out/25","nov/25","dez/25","jan/26","fev/26","mar/26","abr/26","mai/26","jun/26","jul/26","ago/26","set/26","out/26","nov/26"];
 
 const EVENTS_2026 = {
   "2026-01-08":[{t:"ev-us",n:"CPI EUA (dez/25)"}],
@@ -1866,7 +1875,7 @@ function initCharts(){
   const fd=[1],cd=[1];
   MONTHLY_FUND.forEach(r=>{fa*=(1+r/100);fd.push(+((fa-1)*100).toFixed(4));});
   MONTHLY_CDI.forEach(r=>{ca*=(1+r/100);cd.push(+((ca-1)*100).toFixed(4));});
-  const labels2=["abr/25",...MONTHLY_LABELS];
+  const labels2=["mar/25",...MONTHLY_LABELS];
   ctxR._chart=new Chart(ctxR,{type:'line',data:{labels:labels2,datasets:[
     {label:'Prospecta FIM',data:fd,borderColor:'#0a0a0a',borderWidth:2,fill:false,tension:.3,pointRadius:2},
     {label:'CDI',data:cd,borderColor:'#9a9a9a',borderWidth:1.5,borderDash:[4,3],fill:false,tension:.3,pointRadius:0}
