@@ -487,7 +487,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="card" style="margin-bottom:0">
           <div class="card-hdr"><div class="card-title">Posições ativas</div><button class="btn btn-secondary btn-sm" onclick="showPage('carteira',null)">Ver tudo</button></div>
           <table><thead><tr><th>Ativo</th><th>Tipo</th><th>Peso</th></tr></thead><tbody>
-            <tr><td style="font-family:var(--serif);font-weight:700">LFT 2031</td><td><span class="pill pill-white">Tesouro</span></td><td>39,0%</td></tr>
+            <tr><td style="font-family:var(--serif);font-weight:700">LFT 2031</td><td><span class="pill pill-white">Tesouro</span></td><td>33,0%</td></tr>
             <tr><td style="font-family:var(--serif);font-weight:700">NTN-B 2029</td><td><span class="pill pill-white">Tesouro</span></td><td>19,5%</td></tr>
             <tr><td style="font-family:var(--serif);font-weight:700">NTN-B 2035</td><td><span class="pill pill-white">Tesouro</span></td><td>14,5%</td></tr>
             <tr><td style="font-family:var(--serif);font-weight:700">STIP</td><td><span class="pill pill-white">ETF USD</span></td><td>3,0%</td></tr>
@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
     <!-- CARTEIRA -->
     <div id="page-carteira" class="page">
-      <div class="sec-title">Carteira atual — nov/26<span style="font-family:var(--body);font-size:11px;color:var(--g400);font-weight:400">Rebalance: 19/11/2026</span></div>
+      <div class="sec-title">Carteira atual — nov/26<span style="font-family:var(--body);font-size:11px;color:var(--g400);font-weight:400">Rebalance: 27/11/2026</span></div>
       <!-- Alertas de desvio -->
       <div id="cart-alertas" style="margin-bottom:12px"></div>
 
@@ -1540,9 +1540,10 @@ function updateChartsFromAPI(cotas, metricas) {
 
 // ── DADOS ──
 const CARTEIRA = [
-  {a:"LFT 2031",   t:"Tesouro",  p:0.390, k:"LFT 2031",         cls:"RF Brasil",     long:true,  vol_anual:0.003, convicao:3},
+  {a:"LFT 2031",   t:"Tesouro",  p:0.330, k:"LFT 2031",         cls:"RF Brasil",     long:true,  vol_anual:0.003, convicao:3},
   {a:"NTN-B 2029", t:"Tesouro",  p:0.195, k:"NTNB 2029",        cls:"RF Brasil",     long:true,  vol_anual:0.045, convicao:2},
   {a:"NTN-B 2035", t:"Tesouro",  p:0.145, k:"NTNB 2035",        cls:"RF Brasil",     long:true,  vol_anual:0.060, convicao:2},
+  {a:"BOVA11",     t:"ETF BR",   p:0.070, k:"BOVA11 BZ Equity", cls:"Ações Brasil",  long:true,  vol_anual:0.220, convicao:2},  // entrada 27/11/2026 @ IBOV 166.698,56
   {a:"IVV",        t:"ETF USD",  p:0.075, k:"IVV US Equity",    cls:"Ações Globais", long:true,  vol_anual:0.160, convicao:2},
   {a:"AVGO",       t:"Ação USD", p:0.030, k:"AVGO US Equity",   cls:"Ações Globais", long:true,  vol_anual:0.300, convicao:2},
   {a:"TTWO",       t:"Ação USD", p:0.030, k:"TTWO US Equity",   cls:"Ações Globais", long:true,  vol_anual:0.350, convicao:2},  // entrada 19/11/2026 @ US$ 212,64
@@ -1551,7 +1552,6 @@ const CARTEIRA = [
   {a:"CPER",       t:"ETF USD",  p:0.025, k:"CPER US Equity",   cls:"Commodities",   long:true,  vol_anual:0.280, convicao:2},
   {a:"CANE",       t:"ETF USD",  p:0.020, k:"CANE US Equity",   cls:"Commodities",   long:true,  vol_anual:0.280, convicao:2},
   {a:"REMX",       t:"ETF USD",  p:0.020, k:"REMX US Equity",   cls:"Ações Globais", long:true,  vol_anual:0.400, convicao:2},
-  {a:"Bitcoin",    t:"Cripto",   p:0.010, k:"XBT Curncy",       cls:"Cripto",        long:true,  vol_anual:0.700, convicao:1},
 ];
 
 // Direção esperada da tese para derivativos
